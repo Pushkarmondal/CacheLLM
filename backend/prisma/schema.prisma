@@ -1,5 +1,5 @@
 generator client {
-  provider = "prisma-client"
+  provider = "prisma-client-js"
   output   = "../generated/prisma"
 }
 
@@ -9,13 +9,46 @@ datasource db {
 }
 
 model Cache {
-  id         Int      @id @default(autoincrement())
-  name       String   @unique
-  prompt     String
-  model      String
-  response   String
-  similarity Float
-  vector     Float[]
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  id            Int       @id @default(autoincrement())
+  cacheKey      String    @unique             
+  prompt        String
+  response      String
+  model         String
+  provider      String                       
+  similarity    Float?                       
+  vectorId      String?                      
+  embeddingHash String?                      
+  ttlSeconds    Int?                         
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  @@index([model])
+  @@index([createdAt])
+}
+
+
+model CacheLog {
+  id            Int       @id @default(autoincrement())
+  provider      String    
+  model         String    
+  prompt        String
+  response      String
+  cached        Boolean   
+  cacheKey      String    
+  cacheHitType  String?   
+  similarity    Float?    
+
+  tokensUsed    Int?
+  costUSD       Float?    
+  latencyMs     Int       
+
+  requestId     String?   
+  ipAddress     String?   
+  userId        String?   
+
+  createdAt     DateTime  @default(now())
+
+  @@index([createdAt])
+  @@index([model])
+  @@index([cached])
 }

@@ -11,6 +11,9 @@
     "typescript": "^5"
   },
   "dependencies": {
-    "@prisma/client": "^6.18.0"
+    "@prisma/client": "^6.18.0",
+    "@types/express": "^5.0.5",
+    "express": "^5.1.0",
+    "zod": "^4.1.12"
   }
 }
